@@ -22,3 +22,6 @@ export class HoverHighlightDirective {
     this.el.nativeElement.style.backgroundColor = color;
   }
 }
+
+export class HoverHighlight {
+}

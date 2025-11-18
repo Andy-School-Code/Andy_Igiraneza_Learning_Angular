@@ -4,11 +4,10 @@ import {ProductListItem} from '../product-list-item/product-list-item';
 import { NgForOf, NgIf } from '@angular/common';
 import {ProductService} from '../services/product.service';
 import {Router} from '@angular/router';
-import {HoverHighlightDirective} from '../directives/hover-highlight';
 
 @Component({
   selector: 'app-product-list',
-  imports: [ProductListItem, NgForOf, NgIf, HoverHighlightDirective],
+  imports: [ProductListItem, NgForOf, NgIf, ],
   templateUrl: './product-list.html',
   styleUrls: ['./product-list.css']
 })

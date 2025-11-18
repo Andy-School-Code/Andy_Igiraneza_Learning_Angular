@@ -5,27 +5,29 @@
 </div>
 
 <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
   <label>ID</label>
-  <input type="number" formControlName="id" />
+  <input type="number" formControlName="id" appHighlightOnFocus="lightyellow" />
 
   <label>Name</label>
-  <input type="text" formControlName="name" />
+  <input type="text" formControlName="name" appHighlightOnFocus="lightgreen" />
 
   <label>Price</label>
-  <input type="number" formControlName="price" />
+  <input type="number" formControlName="price" appHighlightOnFocus="lightblue" />
 
   <label>Category</label>
-  <input type="text" formControlName="category" />
+  <input type="text" formControlName="category" appHighlightOnFocus="lightpink" />
 
   <label>In Stock</label>
   <input type="checkbox" formControlName="inStock" />
 
   <label>Description</label>
-  <textarea formControlName="description"></textarea>
+  <textarea formControlName="description" appHighlightOnFocus="lightyellow"></textarea>
 
   <label>Image URL</label>
   <input type="text" formControlName="imageUrl" />
 
   <button type="submit">Save / Update</button>
   <button type="button" (click)="onReset()">Reset</button>
+
 </form>

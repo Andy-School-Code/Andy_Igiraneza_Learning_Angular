@@ -1,7 +1,13 @@
 <div class="product-item"
      (click)="onSelect()"
      [class.even]="product.id % 2 === 0"
-     [class.odd]="product.id % 2 !== 0">
+     [class.odd]="product.id % 2 !== 0"
+     [appHoverHighlight]="'lightblue'"
+     [appShowDetailsOnHover]="
+      product.description
+        ? ('Price: $' + product.price + ' | ' + product.description)
+        : ('Price: $' + product.price)
+     ">
 
   <h2>{{ product.name }}</h2>
   <p>Category: {{ product.category | uppercase }}</p>
@@ -21,5 +27,5 @@
   <p *ngIf="product.description">
     Details: {{ product.description }}
   </p>
-
 </div>
+

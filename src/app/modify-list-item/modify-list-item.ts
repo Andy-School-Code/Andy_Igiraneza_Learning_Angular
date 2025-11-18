@@ -4,10 +4,11 @@ import { ProductService } from '../services/product.service';
 import { Product } from '../models/product';
 import { ActivatedRoute } from '@angular/router';
 import { NgIf } from '@angular/common';
+import {HighlightOnFocusDirective} from '../directives/highlight-on-focus';
 
 @Component({
   selector: 'app-modify-list-item',
-  imports: [ReactiveFormsModule, NgIf],
+  imports: [ReactiveFormsModule, NgIf, HighlightOnFocusDirective, HighlightOnFocusDirective],
   templateUrl: './modify-list-item.html',
   styleUrls: ['./modify-list-item.css']
 })
