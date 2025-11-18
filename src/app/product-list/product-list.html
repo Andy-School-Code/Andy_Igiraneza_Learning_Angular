@@ -3,7 +3,12 @@
 </div>
 
 <div *ngFor="let product of products">
-  <app-product-list-item [product]="product"></app-product-list-item>
+  <app-product-list-item
+    [product]="product"
+    [appHoverHighlight]="'lightblue'"
+    [appShowDetailsOnHover]="'Product ID: ' + product.id">
+  </app-product-list-item>
+
   <button (click)="onEdit(product.id)">Edit</button>
   <button (click)="onDelete(product.id)">Delete</button>
 </div>
