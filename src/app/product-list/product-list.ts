@@ -4,10 +4,15 @@ import {ProductListItem} from '../product-list-item/product-list-item';
 import { NgForOf, NgIf } from '@angular/common';
 import {ProductService} from '../services/product.service';
 import {Router} from '@angular/router';
+import {MatCard} from '@angular/material/card';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
 
 @Component({
   selector: 'app-product-list',
-  imports: [ProductListItem, NgForOf, NgIf, ],
+  imports: [ProductListItem, NgForOf, NgIf, MatCard, MatCardModule, MatButtonModule, MatFormFieldModule, MatSelectModule],
   templateUrl: './product-list.html',
   styleUrls: ['./product-list.css']
 })
@@ -41,4 +46,12 @@ export class ProductList implements OnInit {
       }
     });
   }
+  onSort(criteria: string): void {
+    this.products.sort((a: any, b: any) => {
+      if (a[criteria] < b[criteria]) return -1;
+      if (a[criteria] > b[criteria]) return 1;
+      return 0;
+    });
+  }
+
 }

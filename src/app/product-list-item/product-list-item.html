@@ -1,31 +1,42 @@
-<div class="product-item"
-     (click)="onSelect()"
-     [class.even]="product.id % 2 === 0"
-     [class.odd]="product.id % 2 !== 0"
-     [appHoverHighlight]="'lightblue'"
-     [appShowDetailsOnHover]="
-      product.description
-        ? ('Price: $' + product.price + ' | ' + product.description)
-        : ('Price: $' + product.price)
-     ">
+<mat-card
+  class="product-card"
+  (click)="onSelect()"
+  [appHoverHighlight]="'lightblue'"
+  [appShowDetailsOnHover]="
+    product.description
+      ? ('Price: $' + product.price + ' | ' + product.description)
+      : ('Price: $' + product.price)
+  ">
 
-  <h2>{{ product.name }}</h2>
-  <p>Category: {{ product.category | uppercase }}</p>
-  <p>Price: {{ product.price | currency:'USD':'symbol' }}</p>
-  <p>Discounted Price: {{ product.price | discount:15 }}</p>
-  <p>Added On: {{ product.addedOn | date:'longDate' }}</p>
+  <mat-card-header>
+    <mat-card-title>{{ product.name }}</mat-card-title>
+    <mat-card-subtitle>Category: {{ product.category | uppercase }}</mat-card-subtitle>
+  </mat-card-header>
 
-  <p [style.color]="product.inStock | stockColor">
-    {{ product.inStock ? 'In Stock' : 'Out of Stock' }}
-  </p>
+  <mat-card-content>
+    <p>Price: {{ product.price | currency:'USD':'symbol' }}</p>
+    <p>Discounted Price: {{ product.price | discount:15 }}</p>
+    <p>Added On: {{ product.addedOn | date:'longDate' }}</p>
 
-  <img *ngIf="product.imageUrl"
-       [src]="product.imageUrl"
-       class="product-image"
-       alt="{{ product.name }}">
+    <p [style.color]="product.inStock | stockColor">
+      {{ product.inStock ? 'In Stock' : 'Out of Stock' }}
+    </p>
 
-  <p *ngIf="product.description">
-    Details: {{ product.description }}
-  </p>
-</div>
+    <img
+      *ngIf="product.imageUrl"
+      [src]="product.imageUrl"
+      class="product-image"
+      alt="{{ product.name }}"
+      mat-card-image
+    />
 
+    <p *ngIf="product.description">
+      Details: {{ product.description }}
+    </p>
+  </mat-card-content>
+
+  <mat-card-actions align="end">
+    <button mat-raised-button color="primary" (click)="onSelect()">View</button>
+  </mat-card-actions>
+
+</mat-card>

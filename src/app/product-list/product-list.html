@@ -1,11 +1,32 @@
 <div *ngIf="errorMessage" class="error-box">
-  {{ errorMessage }}
+  <mat-card class="error-card">
+    {{ errorMessage }}
+  </mat-card>
 </div>
+
+
+<mat-form-field appearance="outline" class="sort-field">
+  <mat-label>Sort Products By</mat-label>
+  <mat-select (selectionChange)="onSort($event.value)">
+    <mat-option value="name">Name</mat-option>
+    <mat-option value="price">Price</mat-option>
+    <mat-option value="category">Category</mat-option>
+    <mat-option value="id">ID</mat-option>
+  </mat-select>
+</mat-form-field>
+
 
 <div *ngFor="let product of products">
-  <app-product-list-item [product]="product"></app-product-list-item>
+  <mat-card class="product-wrapper">
+    <app-product-list-item [product]="product"></app-product-list-item>
 
-  <button (click)="onEdit(product.id)">Edit</button>
-  <button (click)="onDelete(product.id)">Delete</button>
+    <div class="button-group">
+      <button mat-raised-button color="primary" (click)="onEdit(product.id)">
+        Edit
+      </button>
+      <button mat-raised-button color="warn" (click)="onDelete(product.id)">
+        Delete
+      </button>
+    </div>
+  </mat-card>
 </div>
-

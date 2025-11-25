@@ -1,33 +1,50 @@
-<h2>Modify Product</h2>
+<mat-card class="modify-card">
 
-<div *ngIf="errorMessage" class="error-box">
-  {{ errorMessage }}
-</div>
+  <h2>Modify Product</h2>
 
-<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div *ngIf="errorMessage" class="error-box">
+    <mat-card>{{ errorMessage }}</mat-card>
+  </div>
 
-  <label>ID</label>
-  <input type="number" formControlName="id" appHighlightOnFocus="lightyellow" />
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
 
-  <label>Name</label>
-  <input type="text" formControlName="name" appHighlightOnFocus="lightgreen" />
+    <mat-form-field appearance="outline">
+      <mat-label>ID</mat-label>
+      <input matInput type="number" formControlName="id" appHighlightOnFocus="lightyellow" />
+    </mat-form-field>
 
-  <label>Price</label>
-  <input type="number" formControlName="price" appHighlightOnFocus="lightblue" />
+    <mat-form-field appearance="outline">
+      <mat-label>Name</mat-label>
+      <input matInput type="text" formControlName="name" appHighlightOnFocus="lightgreen" />
+    </mat-form-field>
 
-  <label>Category</label>
-  <input type="text" formControlName="category" appHighlightOnFocus="lightpink" />
+    <mat-form-field appearance="outline" matTooltip="Enter a valid price">
+      <mat-label>Price</mat-label>
+      <input matInput type="number" formControlName="price" appHighlightOnFocus="lightblue" />
+    </mat-form-field>
 
-  <label>In Stock</label>
-  <input type="checkbox" formControlName="inStock" />
+    <mat-form-field appearance="outline">
+      <mat-label>Category</mat-label>
+      <input matInput type="text" formControlName="category" appHighlightOnFocus="lightpink" />
+    </mat-form-field>
 
-  <label>Description</label>
-  <textarea formControlName="description" appHighlightOnFocus="lightyellow"></textarea>
+    <mat-checkbox formControlName="inStock">In Stock</mat-checkbox>
 
-  <label>Image URL</label>
-  <input type="text" formControlName="imageUrl" />
+    <mat-form-field appearance="outline">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description" appHighlightOnFocus="lightyellow"></textarea>
+    </mat-form-field>
 
-  <button type="submit">Save / Update</button>
-  <button type="button" (click)="onReset()">Reset</button>
+    <mat-form-field appearance="outline">
+      <mat-label>Image URL</mat-label>
+      <input matInput type="text" formControlName="imageUrl" />
+    </mat-form-field>
 
-</form>
+    <div class="btn-group">
+      <button mat-raised-button color="primary" type="submit">Save / Update</button>
+      <button mat-stroked-button type="button" (click)="onReset()">Reset</button>
+    </div>
+
+  </form>
+
+</mat-card>

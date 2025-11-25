@@ -5,10 +5,17 @@ import { Product } from '../models/product';
 import { ActivatedRoute } from '@angular/router';
 import { NgIf } from '@angular/common';
 import {HighlightOnFocusDirective} from '../directives/highlight-on-focus';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatButtonModule } from '@angular/material/button';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-modify-list-item',
-  imports: [ReactiveFormsModule, NgIf, HighlightOnFocusDirective, HighlightOnFocusDirective],
+  imports: [ReactiveFormsModule, NgIf, HighlightOnFocusDirective, HighlightOnFocusDirective, MatCardModule,MatFormFieldModule, MatInputModule, MatCheckboxModule, MatButtonModule,
+    MatTooltipModule],
   templateUrl: './modify-list-item.html',
   styleUrls: ['./modify-list-item.css']
 })

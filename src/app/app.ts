@@ -5,12 +5,15 @@ import {ProductService} from './services/product.service';
 import {ProductListItem} from './product-list-item/product-list-item';
 import {RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
 import { ReactiveFormsModule } from '@angular/forms';
+import {MatToolbar} from '@angular/material/toolbar';
+import {MatButton} from '@angular/material/button';
 
 
 @Component({
   selector: 'app-root',
-  imports: [ProductList, ProductListItem, RouterOutlet, RouterLink, RouterLinkActive, ReactiveFormsModule],
+  imports: [ProductList, ProductListItem, RouterOutlet, RouterLink, RouterLinkActive, ReactiveFormsModule, MatToolbar, MatButton],
   templateUrl: './app.html',
+
   styleUrl: './app.css'
 })
 export class App {

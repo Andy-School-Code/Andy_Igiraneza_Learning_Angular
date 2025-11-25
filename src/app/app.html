@@ -1,16 +1,35 @@
-<div class="nav-bar">
+<mat-toolbar color="primary" class="nav-bar">
   <nav>
-    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
-    <a routerLink="/modify" routerLinkActive="active">Modify List Item</a>
+    <a
+      mat-button
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }">
+      Home
+    </a>
+
+    <a
+      mat-button
+      routerLink="/modify"
+      routerLinkActive="active">
+      Modify List Item
+    </a>
   </nav>
-</div>
+</mat-toolbar>
 
 <div class="app-container">
   <h1>{{ title }}</h1>
+
   <router-outlet></router-outlet>
 
   <div id="sentinel-proof">
-    <app-product-list-item *ngIf="featured" [product]="featured!"></app-product-list-item>
-    <app-product-list (itemSelected)="loadFeatured($event)"></app-product-list>
+    <app-product-list-item
+      *ngIf="featured"
+      [product]="featured!">
+    </app-product-list-item>
+
+    <app-product-list
+      (itemSelected)="loadFeatured($event)">
+    </app-product-list>
   </div>
 </div>
